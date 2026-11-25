@@ -1,0 +1,128 @@
+
+@startuml
+title Activity Diagram - Book a Court (Variant B)
+
+|User|
+start
+:Select sport, date and time;
+
+|System|
+:Check booking window;
+
+if (Booking window open?) then ([yes])
+
+  :Retrieve available courts;
+  note right
+    Available courts exclude:
+    - Existing bookings
+    - Sports-school fixed hours
+    - Closed courts
+    - Outdoor courts closed due to rain
+  end note
+
+  :Display available courts;
+
+  if (At least one court available?) then ([yes])
+
+    |User|
+    :Select a court;
+
+    |System|
+    :Check selected court availability;
+
+    if (Court available?) then ([yes])
+
+      :Check user's active bookings;
+
+      if (Fewer than 3 active bookings?) then ([yes])
+
+        :Check one-month booking restriction;
+
+        if (No active restriction?) then ([yes])
+
+          :Calculate applicable booking price;
+
+          note right
+            Resident: 4 euros/hour.
+            Non-resident: 8 euros/hour.
+
+            Outdoor courts after 20:00:
+            Additional 1 euro.
+
+            Padel: 90 minutes.
+            Tennis and futsal: 60 minutes.
+
+            Resident verification method
+            is not yet defined.
+          end note
+
+          note left
+            Clubs have booking priority.
+            Exact priority rules are
+            not yet defined.
+          end note
+
+          :Display booking details and price;
+
+          |User|
+          :Review booking details;
+          :Confirm booking?;
+
+          if (Booking confirmed?) then ([yes])
+
+            |System|
+            :Register booking;
+            :Set payment status to Pending;
+            :Display booking confirmation;
+            :Inform user to pay at reception
+            before playing;
+
+            stop
+
+          else ([no])
+
+            |System|
+            :Do not create booking;
+            stop
+
+          endif
+
+        else ([active restriction])
+
+          :Reject booking;
+          :Display one-month restriction message;
+          stop
+
+        endif
+
+      else ([3 or more active bookings])
+
+        :Reject booking;
+        :Display active booking limit message;
+        stop
+
+      endif
+
+    else ([unavailable])
+
+      :Inform user that court is unavailable;
+      stop
+
+    endif
+
+  else ([no])
+
+    :Inform user that no courts are available;
+    stop
+
+  endif
+
+else ([no])
+
+  :Inform user that booking period is closed;
+  stop
+
+endif
+
+
+@enduml
