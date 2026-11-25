@@ -1,0 +1,76 @@
+
+@startuml
+left to right direction
+
+actor User
+actor "Club representative" as Club
+actor "Reception staff" as Reception
+actor "Sports centre coordinator" as Coordinator
+
+' Actor generalisation
+Club --|> User
+
+rectangle "Sports Centre Booking System" {
+
+    (View available courts) as View
+    (Book a court) as Book
+    (Check court availability) as Availability
+    (Check booking eligibility) as Eligibility
+    (Calculate booking price) as Price
+    (Check booking window) as Window
+
+    (Cancel booking) as Cancel
+    (Check cancellation deadline) as Deadline
+
+    (Register payment at reception) as Payment
+
+    (Record no-show) as NoShow
+    (Apply one-month booking restriction) as Restriction
+
+    (Manage court closures) as Closures
+    (Manage weekly sports-school schedule) as Schools
+    (View usage and revenue statistics) as Statistics
+}
+
+' Actor associations
+User -- View
+User -- Book
+User -- Cancel
+
+Reception -- View
+Reception -- Book
+Reception -- Payment
+Reception -- NoShow
+
+Coordinator -- Closures
+Coordinator -- Schools
+Coordinator -- Statistics
+
+' Include relationships
+Book ..> Availability : <<include>>
+Book ..> Eligibility : <<include>>
+Book ..> Price : <<include>>
+Book ..> Window : <<include>>
+
+Cancel ..> Deadline : <<include>>
+
+' Extend relationship
+Restriction ..> NoShow : <<extend>>
+
+note right of Restriction
+  Condition:
+  After the third no-show.
+  The restriction lasts one month.
+end note
+
+note bottom of Price
+  Resident verification method
+  is not yet defined.
+end note
+
+note bottom of Book
+  Reception staff can also
+  book on behalf of users.
+end note
+
+@enduml
