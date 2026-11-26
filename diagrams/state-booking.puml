@@ -1,0 +1,50 @@
+
+@startuml
+title State Machine Diagram - Booking (Variant B)
+
+[*] --> PendingPayment : create booking / reserve court
+
+PendingPayment --> Paid : pay at reception [cash or card] / record payment
+
+PendingPayment --> Cancelled : cancel [at least 12 hours before start]
+
+Paid --> Cancelled : cancel [at least 12 hours before start]
+
+PendingPayment --> NoShow : mark no-show [user did not arrive] / record no-show
+
+Paid --> NoShow : mark no-show [user did not arrive] / record no-show
+
+Paid --> Completed : finish booking / close booking
+
+Cancelled --> [*]
+Completed --> [*]
+NoShow --> [*]
+
+note right of PendingPayment
+  Booking is created.
+  Payment is pending.
+  Payment must be made
+  at reception before playing.
+end note
+
+note right of Paid
+  Payment is registered
+  by reception staff.
+end note
+
+note right of NoShow
+  Reception staff marks
+  the booking as no-show.
+
+  After 3 no-shows:
+  the user cannot book
+  for one month.
+end note
+
+note bottom of Cancelled
+  Cancellation is allowed
+  up to 12 hours before
+  the booking starts.
+end note
+
+@enduml

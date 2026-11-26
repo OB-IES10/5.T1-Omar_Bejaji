@@ -15,3 +15,20 @@ Suggested names: `use-cases`, `activity-book-court`, `states-booking`, `classes`
 - Description: Book a Court activity workflow.
 - Variant: B
 - Status: Completed.
+
+
+
+## 3. State Machine Diagram
+
+- Source file: `state-booking.puml`
+- Image file: `state-booking.png`
+- Description: Booking lifecycle.
+- Variant: B
+
+## 4. Class Diagram
+
+- Source file: `classes.puml`
+- Image file: `classes.png`
+- Description: Sports Centre Booking System classes,
+  attributes, relationships and multiplicities.
+- Variant: B

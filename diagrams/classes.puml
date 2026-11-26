@@ -1,0 +1,105 @@
+
+@startuml
+title Class Diagram - Sports Centre Booking System (Variant B)
+
+left to right direction
+skinparam classAttributeIconSize 0
+
+class User {
+    -name: String
+    -phone: String
+    -resident: boolean
+    -noShowCount: int
+    -bookingRestrictedUntil: LocalDate
+}
+
+class Booking {
+    -date: LocalDate
+    -time: LocalTime
+    -totalamount: double
+    -status: BookingStatus
+    -notes: String
+}
+
+class Court {
+    -name: String
+    -sport: String
+    -indoor: boolean
+}
+
+class Payment {
+    -amountPaid: double
+    -paymentDateTime: LocalDateTime
+    -method: PaymentMethod
+}
+
+class ReceptionStaff {
+    -name: String
+}
+
+class CourtClosure {
+    -startDateTime: LocalDateTime
+    -endDateTime: LocalDateTime
+    -reason: String
+}
+
+class SportsSchoolSchedule {
+    -dayOfWeek: String
+    -startTime: LocalTime
+    -endTime: LocalTime
+}
+
+enum BookingStatus {
+    PENDING_PAYMENT
+    PAID
+    CANCELLED
+    NO_SHOW
+    COMPLETED
+}
+
+enum PaymentMethod {
+    CASH
+    CARD
+}
+
+' Main relationships
+
+User "1" -- "0..*" Booking : makes
+
+Court "1" -- "0..*" Booking : reserved for
+
+Booking "1" -- "0..1" Payment : payment
+
+ReceptionStaff "1" -- "0..*" Payment : registers
+
+ReceptionStaff "0..1" -- "0..*" Booking : creates on behalf of
+
+Court "1" -- "0..*" CourtClosure : has
+
+Court "1" -- "0..*" SportsSchoolSchedule : reserved in
+
+' Variant B business rules
+
+note right of User
+  Maximum 3 active bookings.
+
+  After 3 no-shows:
+  booking restriction
+  for one month.
+end note
+
+note right of Payment
+  Payment is made at reception
+  before playing.
+
+  Accepted methods:
+  Cash or card.
+end note
+
+note right of CourtClosure
+  A court can be closed because of:
+  - Maintenance
+  - Rain
+end note
+
+@enduml
